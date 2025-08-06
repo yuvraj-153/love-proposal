@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url('background.png'); /* Ensure this matches your image filename */
+      background-size: cover;
+      background-position: center;
+      font-family: 'Arial', sans-serif;
+      color: white;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      top: 20%;
+      width: 90%;
+      margin: auto;
+    }
+
+    .question {
+      font-size: 2em;
+      margin-bottom: 40px;
+      background-color: rgba(0,0,0,0.5);
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes-btn {
+      background-color: #ff99cc;
+      color: white;
+    }
+
+    .no-btn {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    .shayari {
+      font-size: 1.5em;
+      max-width: 600px;
+      margin: auto;
+      background-color: rgba(0,0,0,0.5);
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .next-btn {
+      margin-top: 20px;
+      background-color: #66ccff;
+      color: white;
+    }
+
+    /* Centered modal box */
+    #sad-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 30px;
+      border-radius: 20px;
+      color: white;
+      font-size: 1.3em;
+      display: none;
+      max-width: 90%;
+      z-index: 999;
+    }
+
+    #modal-close-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff6666;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="main-container">
+    <div class="question" id="question">Do you love me? 💕</div><br>
+    <button class="btn yes-btn" onclick="yesClicked()">Yes</button>
+    <button class="btn no-btn" onclick="noClicked()">No</button>
+  </div>
+
+  <!-- Centered Sad Message Modal -->
+  <div id="sad-modal">
+    <div id="sad-message-text">😢 Are you sure?</div>
+    <button id="modal-close-btn" onclick="closeSadMessage()">Okay</button>
+  </div>
+
+  <script>
+    const questions = [
+      "Do you love me? 💕",
+      "Will you go on a date with me? 🌹",
+      "Do you like my style? 😎",
+      "Do I make you smile? 😊",
+      "Would you hug me tight right now? 🤗",
+      "Do you think about me before sleeping? 🌙",
+      "Will you be my Netflix partner forever? 🎬",
+      "Do you imagine our future together? 🏡",
+      "Will you dance with me in the rain? ☔",
+      "Are you ready to grow old with me? 👴👵"
+    ];
+
+    const shayaris = [
+      "Tere pyaar mein jeena hai, tere pyaar mein marna hai,<br>Ye zindagi tere saath bitani hai, bas yahi armaan hai. ❤️",
+      "Phool khilte hain bahaaron mein, khushboo aati hai nazaron mein,<br>Tum mile ho jab se, pyaar bas hai har lamhaon mein. 🌸",
+      "Style tera killer hai, dil mera thriller hai,<br>Tum jo saath ho toh har lamha silver hai. ✨",
+      "Muskuraate ho tum, toh lagta hai zindagi hasin hai,<br>Tumhaare bina sab kuchh adhoora sa lagta hai. 😊",
+      "Tere seene se lag ke, ek raahat si milti hai,<br>Jaise saari duniya yahin ruk gayi ho. 🤗",
+      "Raat bhar teri yaadon mein kho jaata hoon,<br>Neend mein bhi tujhe paas paata hoon. 🌌",
+      "Netflix aur tu – perfect combination hai,<br>Life ki best subscription tu hi toh hai. 📺",
+      "Sapnon mein jo ghar banaya hai maine,<br>Us har kone mein sirf tu hi tu hai. 🏠",
+      "Baarish ki boondein, tu aur main – kya scene hai,<br>Tere saath bheegna bhi ek tasveer hai. ☔",
+      "Budhape tak sath chahiye tera,<br>Teri muskurahat se har din naya lage. 👴👵"
+    ];
+
+    const sadMessages = [
+      "😢 Are you sure? My heart's breaking...",
+      "💔 Don’t say no… You might regret it!",
+      "😭 That hurt more than I thought...",
+      "😟 I was really hoping you'd say yes...",
+      "😞 C'mon… Give me a chance?",
+      "🥺 Please, don’t break my heart.",
+      "😥 I made this just for you…",
+      "😔 I guess love isn’t easy...",
+      "💔 So… no candlelight dinner?",
+      "😫 No?? Are you really sure about that?"
+    ];
+
+    let currentQuestion = 0;
+
+    function yesClicked() {
+      if (currentQuestion < shayaris.length) {
+        document.getElementById('main-container').innerHTML = `
+          <div class="shayari">${shayaris[currentQuestion]}</div>
+          <br><button class="btn next-btn" onclick="nextQuestion()">Next Question</button>
+        `;
+      } else {
+        showLoveLetter();
+      }
+    }
+
+    function noClicked() {
+      const message = sadMessages[Math.floor(Math.random() * sadMessages.length)];
+      document.getElementById('sad-message-text').innerHTML = message;
+      document.getElementById('sad-modal').style.display = 'block';
+    }
+
+    function closeSadMessage() {
+      document.getElementById('sad-modal').style.display = 'none';
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        document.getElementById('main-container').innerHTML = `
+          <div class="question" id="question">${questions[currentQuestion]}</div><br>
+          <button class="btn yes-btn" onclick="yesClicked()">Yes</button>
+          <button class="btn no-btn" onclick="noClicked()">No</button>
+        `;
+      } else {
+        showLoveLetter();
+      }
+    }
+
+    function showLoveLetter() {
+      document.body.innerHTML = `
+        <div class="container">
+          <h1>💌 A Letter for You</h1>
+          <p class="shayari">
+            My dear Nianu ki amma,<br><br>
+            I made this little surprise just for you. Every time you smile, it makes me love you more. All I want is to stay with you always.<br><br>
+            You are my today and all of my tomorrows. Thank you for being you and for always being with me. I love you endlessly. 💖<br><br>
+            Your lovely,<br>
+            Yuv
+          </p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
